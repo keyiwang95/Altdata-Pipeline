@@ -1,0 +1,110 @@
+# Research universe: consumer-facing US filers where public attention is a
+# plausible proxy for demand.
+#
+# cik:       SEC central index key (from https://www.sec.gov/files/company_tickers.json)
+# articles:  English Wikipedia titles whose pageviews roll up to the company.
+#            Titles must be canonical (the pageviews API does not follow
+#            redirects). Run `altdata validate-universe` after editing.
+companies:
+  - ticker: NFLX
+    name: Netflix
+    cik: 1065280
+    sector: Media
+    articles:
+      - { title: Netflix, kind: company }
+  - ticker: TSLA
+    name: Tesla
+    cik: 1318605
+    sector: Autos
+    articles:
+      - { title: "Tesla,_Inc.", kind: company }
+      - { title: Tesla_Model_Y, kind: product }
+      - { title: Tesla_Model_3, kind: product }
+      - { title: Tesla_Cybertruck, kind: product }
+  - ticker: UBER
+    name: Uber
+    cik: 1543151
+    sector: Mobility & Delivery
+    competitors: [DASH]
+    articles:
+      - { title: Uber, kind: company }
+      - { title: Uber_Eats, kind: product }
+  - ticker: DASH
+    name: DoorDash
+    cik: 1792789
+    sector: Mobility & Delivery
+    competitors: [UBER]
+    articles:
+      - { title: DoorDash, kind: company }
+  - ticker: ABNB
+    name: Airbnb
+    cik: 1559720
+    sector: Travel
+    articles:
+      - { title: Airbnb, kind: company }
+  - ticker: HOOD
+    name: Robinhood
+    cik: 1783879
+    sector: Fintech
+    competitors: [COIN]
+    articles:
+      - { title: Robinhood_Markets, kind: company }
+  - ticker: COIN
+    name: Coinbase
+    cik: 1679788
+    sector: Fintech
+    competitors: [HOOD]
+    articles:
+      - { title: Coinbase, kind: company }
+  - ticker: RBLX
+    name: Roblox
+    cik: 1315098
+    sector: Gaming
+    articles:
+      - { title: Roblox, kind: product }
+  - ticker: CMG
+    name: Chipotle
+    cik: 1058090
+    sector: Restaurants
+    articles:
+      - { title: Chipotle_Mexican_Grill, kind: company }
+  - ticker: ZM
+    name: Zoom
+    cik: 1585521
+    sector: Software
+    articles:
+      - { title: Zoom_Communications, kind: company }
+      - { title: "Zoom_(software)", kind: product }
+  - ticker: PINS
+    name: Pinterest
+    cik: 1506293
+    sector: Social
+    competitors: [SNAP]
+    articles:
+      - { title: Pinterest, kind: product }
+  - ticker: SNAP
+    name: Snap
+    cik: 1564408
+    sector: Social
+    competitors: [PINS]
+    articles:
+      - { title: Snap_Inc., kind: company }
+      - { title: Snapchat, kind: product }
+  - ticker: DUOL
+    name: Duolingo
+    cik: 1562088
+    sector: Education
+    articles:
+      - { title: Duolingo, kind: product }
+  - ticker: CROX
+    name: Crocs
+    cik: 1334036
+    sector: Apparel
+    articles:
+      - { title: Crocs, kind: company }
+  - ticker: ETSY
+    name: Etsy
+    cik: 1370637
+    sector: E-commerce
+    articles:
+      - { title: Etsy, kind: company }

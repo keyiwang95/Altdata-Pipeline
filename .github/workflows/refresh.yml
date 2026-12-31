@@ -1,0 +1,47 @@
+# Live refresh: pulls Wikipedia pageviews and SEC company facts, rebuilds the
+# marts and publishes the research note as a build artifact.
+#
+# Set a repository variable ALTDATA_USER_AGENT to "your-name your@email"
+# (Settings > Secrets and variables > Actions > Variables). Both APIs require
+# a contact in the User-Agent.
+name: Refresh (live data)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * 1" # Mondays 09:17 UTC
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      ALTDATA_DATA_DIR: data/live
+      ALTDATA_USER_AGENT: ${{ vars.ALTDATA_USER_AGENT }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require a contact User-Agent
+        run: test -n "$ALTDATA_USER_AGENT" || { echo "Set the ALTDATA_USER_AGENT repository variable"; exit 1; }
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      # Bronze and the watermarks persist between runs, so each run only
+      # fetches new days.
+      - uses: actions/cache@v4
+        with:
+          path: data/live
+          key: altdata-live-${{ github.run_id }}
+          restore-keys: altdata-live-
+      - run: altdata validate-universe
+        continue-on-error: true
+      - run: altdata -v run --source live
+      - run: cat data/live/reports/research_note.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: data/live/reports

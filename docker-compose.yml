@@ -1,0 +1,27 @@
+# docker compose run --rm pipeline run --source sample
+# docker compose up dashboard          -> http://localhost:8501
+# docker compose --profile graph up neo4j   (optional graph database)
+services:
+  pipeline:
+    build: .
+    volumes: [altdata:/data]
+    environment:
+      ALTDATA_USER_AGENT: ${ALTDATA_USER_AGENT:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+
+  dashboard:
+    build: .
+    volumes: [altdata:/data]
+    ports: ["8501:8501"]
+    entrypoint: ["streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0"]
+    command: []
+
+  neo4j:
+    image: neo4j:5
+    profiles: [graph]
+    ports: ["7474:7474", "7687:7687"]
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-change-me-please}
+
+volumes:
+  altdata:

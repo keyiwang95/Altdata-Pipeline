@@ -1,0 +1,45 @@
+[
+  {
+    "id": "standard-phrasing",
+    "text": "Northwind Streaming Co. today reported results for the third quarter. Total revenue was $2.4 billion. Revenue grew 18% year over year. Operating income was $410 million and net income was $285 million. The company ended the quarter with 61.5 million paid subscribers.",
+    "expected": {
+      "revenue": 2400000000,
+      "revenue_growth_yoy": 18,
+      "operating_income": 410000000,
+      "net_income": 285000000,
+      "paid_subscribers": 61500000
+    }
+  },
+  {
+    "id": "comparative-first",
+    "text": "Harborlight Social Inc. announced second quarter results. Compared with revenue of $880 million in the prior-year quarter, revenue was $1.05 billion in the current quarter. The platform averaged 212 million daily active users and 455 million monthly active users.",
+    "expected": {
+      "revenue": 1050000000,
+      "daily_active_users": 212000000,
+      "monthly_active_users": 455000000
+    }
+  },
+  {
+    "id": "non-standard-phrasing",
+    "text": "Pinecrest Outfitters delivered a record quarter, bringing in $742.3 million on the top line, 9% ahead of last year. Profit from operations came to $96.1 million.",
+    "expected": {
+      "revenue": 742300000,
+      "revenue_growth_yoy": 9,
+      "operating_income": 96100000
+    }
+  },
+  {
+    "id": "guidance-trap",
+    "text": "Quillfeather Learning Corp. closed the first quarter with 8.2 million paid subscribers. Net income was $31 million. For the second quarter, the company expects revenue of $260 million. First quarter revenue totaled $244 million.",
+    "expected": {
+      "paid_subscribers": 8200000,
+      "net_income": 31000000,
+      "revenue": 244000000
+    }
+  },
+  {
+    "id": "nothing-to-extract",
+    "text": "Tidewater Mobility Group will host a conference call to discuss fourth quarter results at 5:00 p.m. Eastern Time. A replay will be available on the investor relations website for 30 days.",
+    "expected": {}
+  }
+]
