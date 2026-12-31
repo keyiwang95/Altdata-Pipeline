@@ -1,9 +1,10 @@
 # Live refresh: pulls Wikipedia pageviews and SEC company facts, rebuilds the
 # marts and publishes the research note as a build artifact.
 #
-# Set a repository variable ALTDATA_USER_AGENT to "your-name your@email"
-# (Settings > Secrets and variables > Actions > Variables). Both APIs require
-# a contact in the User-Agent.
+# Set a repository secret ALTDATA_USER_AGENT to "your-name your@email"
+# (Settings > Secrets and variables > Actions > Secrets). Both APIs require a
+# contact in the User-Agent. A secret is masked in the public run logs; a
+# repository variable of the same name also works but is printed in plain text.
 name: Refresh (live data)
 
 on:
@@ -16,11 +17,11 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ALTDATA_DATA_DIR: data/live
-      ALTDATA_USER_AGENT: ${{ vars.ALTDATA_USER_AGENT }}
+      ALTDATA_USER_AGENT: ${{ secrets.ALTDATA_USER_AGENT || vars.ALTDATA_USER_AGENT }}
     steps:
       - uses: actions/checkout@v4
       - name: Require a contact User-Agent
-        run: test -n "$ALTDATA_USER_AGENT" || { echo "Set the ALTDATA_USER_AGENT repository variable"; exit 1; }
+        run: test -n "$ALTDATA_USER_AGENT" || { echo "Set the ALTDATA_USER_AGENT repository secret"; exit 1; }
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
